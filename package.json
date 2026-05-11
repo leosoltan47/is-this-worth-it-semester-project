@@ -1,0 +1,50 @@
+{
+  "name": "Is-This-Worth-It-North-Cyprus.",
+  "version": "1.0.0",
+  "description": "<div align=\"center\">",
+  "main": "index.js",
+  "dependencies": {
+    "convex": "^1.33.1",
+    "esbuild": "^0.27.0",
+    "prettier": "^3.8.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.12.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.1"
+  },
+  "scripts": {
+    "build:workers": "tsc -p workers/tsconfig.json",
+    "build:convex-tests": "tsc -p convex/tsconfig.test.json",
+    "convex:codegen": "npx convex codegen",
+    "convex:dev": "npx convex dev",
+    "convex:deploy": "npx convex deploy",
+    "convex:seed": "npx convex run seed:demoCatalog",
+    "convex:seed:pipeline": "npx convex run seed:seedPipelineFixtures",
+    "convex:typecheck": "tsc -p convex/tsconfig.json --noEmit",
+    "test": "npm run test:workers && npm run test:convex && npm run test:backend",
+    "test:backend": "vitest run tests/backend",
+    "test:convex": "npm run build:convex-tests && node --test convex/dist-tests/tests/*.test.js",
+    "test:workers": "npm run build:workers && node --test workers/dist/tests/*.test.js",
+    "typecheck": "npm run convex:typecheck && tsc --noEmit -p workers/tsconfig.json",
+    "validate:feed-quality": "node --import tsx ./scripts/validate-feed-quality.ts",
+    "validate:performance": "node --import tsx ./scripts/validate-backend-performance.ts",
+    "validate:backend": "npm run test:backend && npm run validate:feed-quality && npm run validate:performance",
+    "workers:run": "npm run build:workers && node workers/dist/src/index.js",
+    "workers:serve": "npm run build:workers && node workers/dist/src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leosoltan47/Is-This-Worth-It-North-Cyprus.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/leosoltan47/Is-This-Worth-It-North-Cyprus/issues"
+  },
+  "homepage": "https://github.com/leosoltan47/Is-This-Worth-It-North-Cyprus#readme"
+}

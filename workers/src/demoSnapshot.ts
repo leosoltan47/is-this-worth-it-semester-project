@@ -1,0 +1,142 @@
+import { CatalogSnapshot } from "./types.js";
+
+export const demoSnapshot: CatalogSnapshot = {
+  fxRateUsdToTry: 36.4,
+  products: [
+    {
+      slug: "prod-knauf-rotband-25kg",
+      brand: "Knauf",
+      name: "Knauf Rotband Plaster 25kg",
+      names: {
+        en: "Knauf Rotband Plaster 25kg",
+        tr: "Knauf Rotband Alci Sivasi 25kg",
+        ru: "Knauf Rotband shtukaturka 25kg",
+      },
+      category: "construction",
+      unitLabel: "25kg",
+      normalizedTokens: ["25kg", "knauf", "plaster", "rotband"],
+    },
+    {
+      slug: "prod-weber-flex-25kg",
+      brand: "Weber",
+      name: "Weber Flex Tile Adhesive 25kg",
+      names: {
+        en: "Weber Flex Tile Adhesive 25kg",
+        tr: "Weber Flex Seramik Yapistirici 25kg",
+        ru: "Weber Flex klei dlya plitki 25kg",
+      },
+      category: "construction",
+      unitLabel: "25kg",
+      normalizedTokens: ["25kg", "adhesive", "flex", "tile", "weber"],
+    },
+    {
+      slug: "prod-marshall-paint-20l",
+      brand: "Marshall",
+      name: "Marshall Silicone Paint 20L",
+      names: {
+        en: "Marshall Silicone Paint 20L",
+        tr: "Marshall Silikonlu Boya 20L",
+        ru: "Marshall silikonovaya kraska 20l",
+      },
+      category: "construction",
+      unitLabel: "20l",
+      normalizedTokens: ["20l", "marshall", "paint", "silicone"],
+    },
+  ],
+  stores: [
+    {
+      slug: "ileli",
+      name: "Ileli Building Supply",
+      region: "NCY",
+      sourceUrl: "https://example.com/ileli",
+      active: true,
+    },
+    {
+      slug: "yapi-depo",
+      name: "Yapi Depo",
+      region: "NCY",
+      sourceUrl: "https://example.com/yapi-depo",
+      active: true,
+    },
+    {
+      slug: "lemar-home",
+      name: "Lemar Home",
+      region: "NCY",
+      sourceUrl: "https://example.com/lemar-home",
+      active: true,
+    },
+  ],
+  sources: [
+    {
+      slug: "ileli-html",
+      storeSlug: "ileli",
+      baseUrl: "https://example.com/ileli/catalog",
+      parserType: "htmlCatalog",
+      robotsPolicy: "respect",
+      crawlWindow: "0 4 * * *",
+      active: true,
+      manualFallbackEnabled: false,
+      notes: "Primary HTML crawl",
+    },
+    {
+      slug: "yapi-depo-html",
+      storeSlug: "yapi-depo",
+      baseUrl: "https://example.com/yapi-depo/catalog",
+      parserType: "htmlCatalog",
+      robotsPolicy: "respect",
+      crawlWindow: "0 5 * * *",
+      active: true,
+      manualFallbackEnabled: true,
+      notes: "Fallback to spreadsheet feed when blocked",
+    },
+    {
+      slug: "lemar-manual",
+      storeSlug: "lemar-home",
+      baseUrl: "https://example.com/lemar-home/manual",
+      parserType: "manualFeed",
+      robotsPolicy: "manual-only",
+      crawlWindow: "0 6 * * *",
+      active: true,
+      manualFallbackEnabled: true,
+      notes: "Manual feed only",
+    },
+  ],
+  manualFeeds: [
+    {
+      sourceSlug: "yapi-depo-html",
+      storeSlug: "yapi-depo",
+      format: "json",
+      payload: JSON.stringify({
+        items: [
+          {
+            sku: "yd-rotband",
+            title: "Knauf Rotband Alci Sivasi 25kg",
+            price: 199,
+            currency: "TRY",
+            url: "https://example.com/yapi-depo/rotband",
+            inStock: true,
+          },
+          {
+            sku: "yd-flex",
+            title: "Weber Flex Seramik Yapistirici 25kg",
+            price: 321,
+            currency: "TRY",
+            url: "https://example.com/yapi-depo/flex",
+            inStock: true,
+          },
+        ],
+      }),
+      active: true,
+      checksum: "manual-json-1",
+    },
+    {
+      sourceSlug: "lemar-manual",
+      storeSlug: "lemar-home",
+      format: "csv",
+      payload:
+        "sku,title,price,currency,url,inStock\nlm-paint,Marshall Silicone Paint 20L,512,TRY,https://example.com/lemar-home/paint,true",
+      active: true,
+      checksum: "manual-csv-1",
+    },
+  ],
+};

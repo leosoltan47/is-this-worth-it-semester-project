@@ -1,0 +1,71 @@
+# ── OS Files ──────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ── Editor Files ──────────────────────────────────────────
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Logs ──────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ── Node / npm ─────────────────────────────────────────────
+node_modules/
+.npm
+
+# ── Expo / React Native ────────────────────────────────────
+.expo/
+dist/
+web-build/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.keystore
+*.mobileprovision
+
+# ── EAS Build ─────────────────────────────────────────────
+.easignore
+
+# ── Convex ───────────────────────────────────────────────
+.convex/
+# ── Environment / Secrets ─────────────────────────────────
+# Never commit API keys or credentials
+.env
+.env.local
+.env.*.local
+.secrets/
+*.pem
+secrets.json
+google-services.json
+
+# ── Build artifacts ────────────────────────────────────────
+build/
+dist-tests/
+*.apk
+*.aab
+*.zip
+output/
+.playwright-cli/
+.gradle/
+local.properties
+
+# ── VS Code ───────────────────────────────────────────────
+.vscode/
+
+# ── Agent Skills ──────────────────────────────────────────
+.agent/skills/
+.agent/skills-imported/
+
+/stitch_*
